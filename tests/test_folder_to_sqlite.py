@@ -95,7 +95,10 @@ def test_does_not_follow_symlinks_outside_source(tmp_path: Path) -> None:
     source.mkdir()
     outside = tmp_path / "outside.txt"
     outside.write_text("external-only-term", encoding="utf-8")
-    (source / "linked.txt").symlink_to(outside)
+    try:
+        (source / "linked.txt").symlink_to(outside)
+    except (OSError, NotImplementedError) as error:
+        pytest.skip(f"symlink creation is unavailable: {error}")
     (source / "inside.txt").write_text("internal text", encoding="utf-8")
     database = tmp_path / "index.db"
 

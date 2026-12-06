@@ -1,5 +1,7 @@
 # folder-to-sqlite
 
+[![Tests](https://github.com/vanmassey/folder-to-sqlite/actions/workflows/tests.yml/badge.svg)](https://github.com/vanmassey/folder-to-sqlite/actions/workflows/tests.yml)
+
 `folder-to-sqlite` recursively indexes readable text files into SQLite and
 lets you search their contents with SQLite FTS5.
 
@@ -39,6 +41,17 @@ folder-to-sqlite search notes.db "search terms"
 
 Indexing reports how many files were indexed and skipped. Search prints each
 matching relative path with a short content snippet.
+
+## Tests
+
+Install the test extra and run the suite:
+
+```sh
+python -m pip install ".[test]"
+python -m pytest
+```
+
+GitHub Actions tests on pushes and pull requests.
 
 ## Behavior and limitations
 
